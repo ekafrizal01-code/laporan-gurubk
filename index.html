@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistem Informasi BK Terpadu | SMP IHBS</title>
+<style>
+:root{--green:#075b49;--green2:#0b765e;--mint:#e8f4ef;--gold:#d99b27;--ink:#18352e;--muted:#6d7d78;--line:#e2eae6;--bg:#f4f8f6;--white:#fff;--red:#a33e3e;--blue:#315d9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#064b3d,#08745b);color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-size:23px}.brand h1{font-size:18px;margin:0}.brand p{margin:4px 0 0;color:#d6eee5;font-size:12px}
+.header-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;font-size:12px;color:white;background:#ffffff12}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}.welcome h2{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--ink);width:100%}label{font-size:12px;font-weight:700;color:#52645e;display:block;margin:0 0 6px}textarea{min-height:90px;resize:vertical}
+.rolebox{display:flex;gap:8px;align-items:center;background:white;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.rolebox select{width:auto;border:0;padding:4px;font-weight:700}
+.notice{padding:12px 14px;background:#fff8e8;border:1px solid #f0dfb8;border-radius:12px;color:#745317;font-size:12px;line-height:1.5;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0 20px}.stat,.panel,.module{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #173e2c08}.stat{padding:17px}.stat .icon{font-size:20px}.stat strong{display:block;font-size:27px;margin:9px 0 2px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:16px}.sidebar{padding:12px;height:max-content}.navbtn{width:100%;text-align:left;background:transparent;border:0;padding:11px 12px;border-radius:10px;color:#52645e;font-weight:650;cursor:pointer;margin:2px 0}.navbtn.active,.navbtn:hover{background:var(--mint);color:var(--green)}.navtitle{font-size:10px;color:#9aa8a2;font-weight:800;letter-spacing:1px;padding:10px 12px 5px}
+.content{min-width:0}.panel{padding:19px;margin-bottom:15px}.panel h3{margin:0 0 5px;font-size:17px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.module{padding:16px;cursor:pointer;transition:.15s}.module:hover{border-color:#8bb9a7;transform:translateY(-1px)}.module .mi{font-size:22px}.module h4{margin:9px 0 4px}.module p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{margin-bottom:12px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#eaf2ee;color:var(--green)}.btn.gold{background:#a87517}.btn.danger{background:#a33e3e}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#72817b;font-size:11px;text-transform:uppercase;letter-spacing:.4px}.tablewrap{overflow:auto}
+.tag{display:inline-block;padding:4px 8px;border-radius:30px;background:#eaf3ee;color:#17634e;font-size:11px;font-weight:700}.tag.warn{background:#fff3db;color:#805b12}.tag.red{background:#faeaea;color:#923d3d}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.small{font-size:11px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#82918b;font-size:11px;padding:22px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:4px}.navtitle{display:none}.navbtn{white-space:nowrap;width:auto}.cards{grid-template-columns:1fr}}
+@media(max-width:440px){.row{grid-template-columns:1fr}.welcome h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header> <a href="form-bk.html" class="btn-primary">+ Input Catatan BK</a>
+ <div class="brand"><div class="logo">✦</div><div><h1>SISTEM INFORMASI BK TERPADU</h1><p>SMP IHBS Jakarta · Mendampingi, memahami, mengembangkan</p></div></div>
+ <div class="header-right"><span class="pill">PROTOTIPE VERSI 1.0</span><span class="pill" id="roleLabel">Peran: Guru BK</span></div>
+</header>
+<main>
+ <div class="welcome"><div><h2 id="pageTitle">Dashboard BK</h2><p id="pageDesc">Ringkasan layanan dan pendampingan peserta didik.</p></div>
+ <div class="rolebox"><span style="font-size:12px;color:#66766f">Masuk sebagai</span><select id="roleSelect" aria-label="Pilih peran"><option>Guru BK</option><option>Kepala Sekolah</option><option>Wali Kelas</option></select></div></div>
+ <div class="notice"><b><strong>Informasi Keamanan Data:</strong> Data layanan dan program BK tersimpan aman di database cloud (Supabase) dengan akses login khusus Guru BK. Pastikan selalu <em>logout</em> setelah selesai menggunakan perangkat umum.</div>
+ <div class="stats" id="stats"></div>
+ <div class="layout">
+  <aside class="panel sidebar">
+   <div class="navtitle">MENU UTAMA</div>
+   <button class="navbtn active" data-page="home">⌂ &nbsp; Beranda</button>
+   <button class="navbtn" data-page="students">♙ &nbsp; Database Siswa</button>
+   <button class="navbtn" data-page="scanner">♡ &nbsp; Emotion Scanner</button>
+   <button class="navbtn" data-page="counsel">☷ &nbsp; Catatan Konseling</button>
+   <button class="navbtn" data-page="cases">⚑ &nbsp; Monitoring Kasus</button>
+   <button class="navbtn" data-page="follow">◷ &nbsp; Follow-up</button>
+   <button class="navbtn" data-page="reports">▥ &nbsp; Laporan BK</button>
+   <button class="navbtn" data-page="program">▤ &nbsp; Program BK</button>
+  </aside>
+  <section class="content" id="view"></section>
+  <section id="panelSinkronFormBK" style="width:100%; max-width:100%; grid-column:1 / -1; flex-basis:100%; margin-top:20px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px; box-sizing:border-box;">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+    <div>
+     <h3 style="margin:0; font-size:16px;">Rekap Cepat dari Form BK (Supabase)</h3>
+      <small style="color:#64748b;">Sinkron otomatis dari database <code>catatan_bk</code></small>
+    </div>
+    <a href="form-bk.html" style="text-decoration:none; padding:8px 12px; border-radius:8px; background:#0f766e; color:#fff; font-size:13px; font-weight:bold;">
+      + Input Catatan BK
+    </a>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+      <thead>
+        <tr style="border-bottom:1px solid #cbd5e1; text-align:left;">
+          <th style="padding:8px;">No</th>
+          <th style="padding:8px;">NIS</th>
+          <th style="padding:8px;">Nama</th>
+          <th style="padding:8px;">Kelas</th>
+          <th style="padding:8px;">Layanan</th>
+          <th style="padding:8px;">Catatan</th>
+        </tr>
+      </thead>
+      <tbody id="rekapFormBKBody"></tbody>
+    </table>
+  </div>
+</section>
+ </div>
+</main>
+<footer>Sistem Informasi BK Terpadu · SMP IHBS Jakarta · Prototipe lokal untuk uji alur kerja</footer>
+<script>
+const $=s=>document.querySelector(s);
+const load=k=>{try{return JSON.parse(localStorage.getItem('ihbs_bk_'+k)||'[]')}catch(e){return[]}};
+const save=(k,v)=>localStorage.setItem('ihbs_bk_'+k,JSON.stringify(v));
+let students=load('students'), notes=load('notes'), cases=load('cases'), followups=load('followups'), scans=load('scans'), programs=load('programs');
+let page='home',role='Guru BK';
+const desc={home:'Ringkasan layanan dan pendampingan peserta didik.',students:'Data dasar peserta didik untuk kebutuhan layanan BK.',scanner:'Check-in emosi singkat sebagai pintu awal percakapan, bukan alat diagnosis.',counsel:'Dokumentasi layanan konseling dengan prinsip kerahasiaan.',cases:'Pemantauan penanganan dan status tindak lanjut kasus.',follow:'Daftar rencana tindak lanjut siswa.',reports:'Ringkasan kegiatan untuk evaluasi dan supervisi.',program:'Rencana dan evaluasi program bimbingan konseling.'};
+function stats(){let data=[['♙',students.length,'Data Siswa'],['☷',notes.length,'Catatan Konseling'],['◷',followups.filter(x=>x.status!=='Selesai').length,'Follow-up Terbuka'],['⚑',cases.filter(x=>x.status!=='Selesai').length,'Kasus Aktif']];$('#stats').innerHTML=data.map(x=>`<div class="stat"><div class="icon">${x[0]}</div><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join('')}
+function canBK(){return role==='Guru BK'}
+function go(p){page=p;document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#pageTitle').textContent=({home:'Dashboard BK',students:'Database Siswa',scanner:'Emotion Scanner',counsel:'Catatan Konseling',cases:'Monitoring Kasus',follow:'Follow-up',reports:'Laporan BK',program:'Program BK'})[p];$('#pageDesc').textContent=desc[p];render()}
+function render(){stats();let v=$('#view');if(!canBK()&&['scanner','counsel'].includes(page)){v.innerHTML=`<div class="panel"><h3>Akses terbatas</h3><p class="sub">Modul ini hanya tersedia bagi Guru BK pada rancangan hak akses saat ini. Kepala sekolah dan wali kelas dapat melihat ringkasan yang sesuai kewenangannya.</p></div>`;return}
+if(page==='home'){v.innerHTML=`<div class="panel"><h3>Selamat datang</h3><p class="sub">Pilih modul untuk mulai mengelola layanan BK. Angka di bawah berasal dari data yang dimasukkan pada prototipe ini.</p><div class="cards">${[['♙','Database Siswa','Kelola profil dan data dasar siswa.','students'],['♡','Emotion Scanner','Check-in emosi singkat dan sukarela.','scanner'],['☷','Catatan Konseling','Catat layanan secara privat.','counsel'],['⚑','Monitoring Kasus','Pantau status penanganan.','cases'],['◷','Follow-up','Atur tindak lanjut.','follow'],['▥','Laporan BK','Lihat ringkasan layanan.','reports'],['▤','Program BK','Catat rencana program.','program']].map(m=>`<div class="module" onclick="go('${m[3]}')"><div class="mi">${m[0]}</div><h4>${m[1]}</h4><p>${m[2]}</p></div>`).join('')}</div></div>`}
+if(page==='students')v.innerHTML=`${canBK()?`<div class="panel"><h3>Tambah siswa</h3><p class="sub">Masukkan data minimal untuk menghubungkan layanan.</p><form id="studentForm"><div class="row"><div class="field"><label>Nama siswa</label><input name="name" required></div><div class="field"><label>Kelas</label><input name="kelas" placeholder="Contoh: IX A" required></div></div><div class="row"><div class="field"><label>ID internal (opsional)</label><input name="id" placeholder="Nomor induk internal"></div><div class="field"><label>Catatan umum non-rahasia (opsional)</label><input name="general" placeholder="Misalnya: wali kelas"></div></div><button class="btn">Simpan siswa</button></form></div>`:''}<div class="panel"><h3>Daftar siswa (${students.length})</h3><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Kelas</th><th>ID</th>${canBK()?'<th></th>':''}</tr></thead><tbody>${students.length?students.map((s,i)=>`<tr><td>${esc(s.name)}</td><td>${esc(s.kelas)}</td><td>${esc(s.id||'-')}</td>${canBK()?`<td><button class="btn danger" onclick="del('students',${i})">Hapus</button></td>`:''}</tr>`).join(''):`<tr><td colspan="4" class="empty">Belum ada data siswa.</td></tr>`}</tbody></table></div></div>`;
+if(page==='scanner')v.innerHTML=`<div class="panel"><h3>Check-in emosi</h3><p class="sub">Gunakan pertanyaan singkat. Siswa boleh melewati pertanyaan. Hasil bukan diagnosis dan perlu ditindaklanjuti dengan percakapan manusia.</p><form id="scanForm"><div class="field"><label>Nama siswa</label><select name="student" required>${studentOptions()}</select></div><div class="field"><label>Bagaimana perasaanmu hari ini?</label><select name="mood"><option>Baik / tenang</option><option>Senang</option><option>Biasa saja</option><option>Cemas / khawatir</option><option>Sedih</option><option>Marah / kesal</option><option>Lelah / kewalahan</option><option>Tidak ingin menjawab</option></select></div><div class="field"><label>Apakah ingin berbicara dengan Guru BK?</label><select name="help"><option>Tidak untuk saat ini</option><option>Ya, ingin ditemani</option><option>Belum yakin</option></select></div><div class="field"><label>Pesan tambahan (opsional)</label><textarea name="message" placeholder="Boleh dikosongkan. Hindari meminta siswa menceritakan detail sensitif di formulir."></textarea></div><button class="btn">Simpan check-in</button></form></div><div class="panel"><h3>Riwayat check-in (${scans.length})</h3>${listTable(scans,['date','student','mood','help'])}</div>`;
+if(page==='counsel')v.innerHTML=`<div class="panel"><h3>Catatan layanan konseling</h3><p class="sub">Catat seperlunya, gunakan bahasa faktual, dan simpan informasi sensitif hanya pada sistem yang telah diamankan.</p><form id="noteForm"><div class="row"><div class="field"><label>Nama siswa</label><select name="student" required>${studentOptions()}</select></div><div class="field"><label>Jenis layanan</label><select name="type"><option>Individual</option><option>Kelompok</option><option>Konsultasi</option><option>Kolaborasi</option></select></div></div><div class="field"><label>Topik umum</label><input name="topic" required placeholder="Contoh: relasi pertemanan"></div><div class="field"><label>Ringkasan profesional (jangan masukkan detail berlebihan)</label><textarea name="summary" required></textarea></div><div class="field"><label>Rencana tindak lanjut</label><input name="next"></div><button class="btn">Simpan catatan</button></form></div><div class="panel"><h3>Riwayat catatan (${notes.length})</h3><p class="small">Catatan ini hanya terlihat pada mode Guru BK dalam prototipe.</p>${listTable(notes,['date','student','type','topic'])}</div>`;
+if(page==='cases')v.innerHTML=`${canBK()?`<div class="panel"><h3>Catat pemantauan kasus</h3><form id="caseForm"><div class="row"><div class="field"><label>Nama siswa</label><select name="student" required>${studentOptions()}</select></div><div class="field"><label>Kategori umum</label><select name="category"><option>Relasi pertemanan</option><option>Kedisiplinan</option><option>Belajar</option><option>Penyesuaian diri</option><option>Kesejahteraan siswa</option><option>Lainnya</option></select></div></div><div class="row"><div class="field"><label>Prioritas</label><select name="priority"><option>Rutin</option><option>Perlu perhatian</option><option>Segera ditindaklanjuti</option></select></div><div class="field"><label>Status</label><select name="status"><option>Baru</option><option>Dalam penanganan</option><option>Menunggu follow-up</option><option>Selesai</option></select></div></div><div class="field"><label>Langkah berikutnya (ringkas)</label><input name="next"></div><button class="btn">Simpan pemantauan</button></form></div>`:''}<div class="panel"><h3>Daftar pemantauan (${cases.length})</h3>${listTable(cases,['date','student','category','priority','status'])}</div>`;
+if(page==='follow')v.innerHTML=`${canBK()?`<div class="panel"><h3>Tambah tindak lanjut</h3><form id="followForm"><div class="row"><div class="field"><label>Nama siswa</label><select name="student" required>${studentOptions()}</select></div><div class="field"><label>Tanggal tindak lanjut</label><input name="date" type="date" required></div></div><div class="field"><label>Rencana</label><input name="plan" required></div><div class="field"><label>Status</label><select name="status"><option>Terjadwal</option><option>Menunggu</option><option>Selesai</option></select></div><button class="btn">Tambah follow-up</button></form></div>`:''}<div class="panel"><h3>Daftar follow-up (${followups.length})</h3>${listTable(followups,['date','student','plan','status'])}</div>`;
+if(page==='reports')v.innerHTML=`<div class="panel"><h3>Ringkasan supervisi</h3><p class="sub">Tampilan kepala sekolah berisi informasi agregat, bukan isi percakapan konseling.</p><div class="stats"><div class="stat"><strong>${students.length}</strong><span>Siswa terdaftar</span></div><div class="stat"><strong>${notes.length}</strong><span>Layanan tercatat</span></div><div class="stat"><strong>${cases.length}</strong><span>Pemantauan kasus</span></div><div class="stat"><strong>${followups.length}</strong><span>Rencana follow-up</span></div></div><div class="actions"><button class="btn secondary" onclick="exportSummary()">Unduh ringkasan CSV</button></div><p class="small">Pada versi produksi, laporan perlu memakai agregasi yang menjaga agar identitas siswa dan rincian konseling tidak terbuka tanpa dasar kewenangan.</p></div>`;
+if(page==='program')v.innerHTML=`${canBK()?`<div class="panel"><h3>Tambah program BK</h3><form id="programForm"><div class="row"><div class="field"><label>Nama program</label><input name="name" required></div><div class="field"><label>Periode</label><input name="period" placeholder="Contoh: Semester Ganjil 2026/2027"></div></div><div class="field"><label>Tujuan / sasaran</label><textarea name="goal"></textarea></div><button class="btn">Simpan program</button></form></div>`:''}<div class="panel"><h3>Program tercatat (${programs.length})</h3>${listTable(programs,['name','period','goal'])}</div>`;
+bindForms()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function studentOptions(){return '<option value="">Pilih siswa</option>'+students.map(s=>`<option>${esc(s.name)}</option>`).join('')}
+function listTable(arr,keys){if(!arr.length)return '<div class="empty">Belum ada data.</div>';return `<div class="tablewrap"><table><thead><tr>${keys.map(k=>`<th>${k==='date'?'Tanggal':k==='student'?'Siswa':k==='type'?'Jenis':k==='topic'?'Topik':k==='category'?'Kategori':k==='priority'?'Prioritas':k==='status'?'Status':k==='plan'?'Rencana':k==='name'?'Program':k==='period'?'Periode':k==='goal'?'Tujuan':k}</th>`).join('')}</tr></thead><tbody>${arr.map(x=>`<tr>${keys.map(k=>`<td>${esc(x[k]||'-')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function bindForms(){const bind=(id,key,fn)=>{let f=document.getElementById(id);if(f)f.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(f).entries());fn(d);save(key,window[key]);f.reset();render()}}
+bind('studentForm','students',d=>students.push(d));
+bind('scanForm','scans',d=>scans.push({...d,date:new Date().toLocaleDateString('id-ID')}));
+bind('noteForm','notes',d=>notes.push({...d,date:new Date().toLocaleDateString('id-ID')}));
+bind('caseForm','cases',d=>cases.push({...d,date:new Date().toLocaleDateString('id-ID')}));
+bind('followForm','followups',d=>followups.push(d));
+bind('programForm','programs',d=>programs.push(d));
+}
+function del(k,i){if(!confirm('Hapus data ini?'))return;let a=window[k];a.splice(i,1);save(k,a);render()}
+function exportSummary(){let rows=[['Indikator','Jumlah'],['Siswa terdaftar',students.length],['Catatan layanan',notes.length],['Pemantauan kasus',cases.length],['Follow-up',followups.length],['Check-in emosi',scans.length]];let csv=rows.map(r=>r.join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ringkasan-bk.csv';a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('#roleSelect').onchange=e=>{role=e.target.value;$('#roleLabel').textContent='Peran: '+role;go('home')};
+go('home');
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://nuiqjytgdibjjrcswfds.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ouVgABvFsG7vMASL7oqw7Q_-AmUcpbf";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  function siapkanAuthBar() {
+    if (document.getElementById("sbAuthBar")) return;
+    var bar = document.createElement("div");
+    bar.id = "sbAuthBar";
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#f0fdf4;border:1px solid #bbf7d0;padding:10px 14px;border-radius:10px;margin:12px auto;max-width:1200px;font-size:13px;";
+    bar.innerHTML =
+      '<div id="sbAuthStatus"><strong>Status Supabase:</strong> Mengecek sesi login...</div>' +
+      '<div id="sbAuthControls" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+      '<input id="sbEmail" type="email" placeholder="Email akun Supabase" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;">' +
+      '<input id="sbPassword" type="password" placeholder="Kata sandi" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;">' +
+      '<button id="sbLoginBtn" type="button" style="padding:6px 12px;background:#15803d;color:#fff;border:none;border-radius:6px;cursor:pointer;">Login</button>' +
+      '<button id="sbLogoutBtn" type="button" style="display:none;padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;">Logout</button>' +
+      '</div>';
+
+    var targetParent = document.querySelector("main") || document.body;
+    targetParent.insertBefore(bar, targetParent.firstChild);
+
+    document.getElementById("sbLoginBtn").onclick = async function () {
+      var email = document.getElementById("sbEmail").value.trim();
+      var password = document.getElementById("sbPassword").value;
+      var statusEl = document.getElementById("sbAuthStatus");
+      if (!email || !password) {
+        statusEl.innerHTML = "<strong>Status Supabase:</strong> Isi email dan kata sandi terlebih dahulu.";
+        return;
+      }
+      statusEl.innerHTML = "<strong>Status Supabase:</strong> Sedang login...";
+      var res = await sb.auth.signInWithPassword({ email: email, password: password });
+      if (res.error) {
+        statusEl.innerHTML = "<strong>Status Supabase:</strong> Gagal login (" + res.error.message + ")";
+      } else {
+        await perbaruiStatusDanData();
+      }
+    };
+
+    document.getElementById("sbLogoutBtn").onclick = async function () {
+      await sb.auth.signOut();
+      await perbaruiStatusDanData();
+    };
+  }
+
+  function terapkanAngkaKartu(counts) {
+    var mapLabel = {
+      "Data Siswa": counts.totalSiswa,
+      "Catatan Konseling": counts.totalCatatan,
+      "Follow-up Terbuka": counts.followupTerbuka,
+      "Kasus Aktif": counts.kasusAktif
+    };
+
+    var kandidat = document.querySelectorAll("div, section, article, li");
+    kandidat.forEach(function (el) {
+      if (el.children.length > 0 && el.children.length <= 4) {
+        var teks = el.textContent || "";
+        Object.keys(mapLabel).forEach(function (label) {
+          if (teks.indexOf(label) !== -1 && teks.length < 80) {
+            for (var i = 0; i < el.children.length; i++) {
+              var child = el.children[i];
+              var isi = child.textContent.trim();
+              if (/^\d+$/.test(isi)) {
+                child.textContent = String(mapLabel[label]);
+              }
+            }
+          }
+        });
+      }
+    });
+  }
+
+  async function muatRingkasanSupabase() {
+    var hasil = await Promise.all([
+      sb.from("students").select("*", { count: "exact", head: true }),
+      sb.from("counseling_notes").select("*", { count: "exact", head: true }),
+      sb.from("cases").select("*", { count: "exact", head: true }).neq("status", "closed"),
+      sb.from("follow_ups").select("*", { count: "exact", head: true }).eq("status", "open")
+    ]);
+
+    var ringkasan = {
+      totalSiswa: (hasil[0] && hasil[0].count) ? hasil[0].count : 0,
+      totalCatatan: (hasil[1] && hasil[1].count) ? hasil[1].count : 0,
+      kasusAktif: (hasil[2] && hasil[2].count) ? hasil[2].count : 0,
+      followupTerbuka: (hasil[3] && hasil[3].count) ? hasil[3].count : 0
+    };
+
+    terapkanAngkaKartu(ringkasan);
+    console.log("Ringkasan Supabase:", ringkasan);
+  }
+
+  async function perbaruiStatusDanData() {
+    siapkanAuthBar();
+    var sessionRes = await sb.auth.getSession();
+    var session = sessionRes && sessionRes.data ? sessionRes.data.session : null;
+    var statusEl = document.getElementById("sbAuthStatus");
+    var loginBtn = document.getElementById("sbLoginBtn");
+    var logoutBtn = document.getElementById("sbLogoutBtn");
+    var emailInput = document.getElementById("sbEmail");
+    var passInput = document.getElementById("sbPassword");
+
+    if (session && session.user) {
+      statusEl.innerHTML = "<strong>Status Supabase:</strong> Terhubung sebagai <u>" + session.user.email + "</u>";
+      loginBtn.style.display = "none";
+      emailInput.style.display = "none";
+      passInput.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+      await muatRingkasanSupabase();
+    } else {
+      statusEl.innerHTML = "<strong>Status Supabase:</strong> Belum login (masukkan email & kata sandi akun Supabase Anda).";
+      loginBtn.style.display = "inline-block";
+      emailInput.style.display = "inline-block";
+      passInput.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+      terapkanAngkaKartu({ totalSiswa: 0, totalCatatan: 0, kasusAktif: 0, followupTerbuka: 0 });
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", perbaruiStatusDanData);
+  perbaruiStatusDanData();
+  </script>
+  <!-- Pustaka baca file Excel (.xlsx / .csv) di browser -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script>
+  function normalisasiHeader(key) {
+    return String(key || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "");
+  }
+
+  function petakanBarisSiswa(row) {
+    const map = {};
+    Object.keys(row).forEach((k) => {
+      map[normalisasiHeader(k)] = row[k];
+    });
+
+    const full_name = String(
+      map.nama ?? map.nama_siswa ?? map.full_name ?? map.name ?? ""
+    ).trim();
+
+    const grade_class = String(
+      map.kelas ?? map.grade_class ?? map.rombel ?? ""
+    ).trim();
+
+    const nis = String(
+      map.nis ?? map.id_internal ?? ""
+    ).trim();
+
+    const blood_type = String(
+      map.golongan_darah ?? map.gol_darah ?? map.blood_type ?? ""
+    ).trim();
+
+    const personality = String(
+      map.kepribadian ?? map.tipe_kepribadian ?? map.personality ?? ""
+    ).trim();
+
+    return {
+      full_name,
+      grade_class,
+      nis: nis || null,
+      blood_type: blood_type || null,
+      personality: personality || null
+    };
+  }
+
+  async function importSiswaDariFile(file) {
+    if (!file) return;
+    if (typeof XLSX === "undefined") {
+      alert("Pustaka pembaca Excel belum termuat. Periksa koneksi internet untuk memuat SheetJS.");
+      return;
+    }
+
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: "array" });
+    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+    const dataSiapKirim = rawRows
+      .map(petakanBarisSiswa)
+      .filter((item) => item.full_name.length > 0);
+
+    if (dataSiapKirim.length === 0) {
+      alert("Tidak ada baris valid yang ditemukan. Pastikan baris pertama berisi header: nama, kelas, NIS, golongan darah, kepribadian.");
+      return;
+    }
+
+    const { error } = await sb.from("students").insert(dataSiapKirim);
+    if (error) {
+      alert("Gagal import ke Supabase: " + error.message);
+      return;
+    }
+
+    alert("Berhasil mengimport " + dataSiapKirim.length + " data siswa ke Supabase.");
+    if (typeof muatRingkasanSupabase === "function") {
+      await muatRingkasanSupabase();
+    }
+  }
+
+  function pasangTombolImportExcel() {
+    if (!document.getElementById("sbImportExcelInput")) {
+      const inputFile = document.createElement("input");
+      inputFile.type = "file";
+      inputFile.accept = ".xlsx,.xls,.csv";
+      inputFile.id = "sbImportExcelInput";
+      inputFile.style.display = "none";
+      inputFile.onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        await importSiswaDariFile(file);
+        e.target.value = "";
+      };
+      document.body.appendChild(inputFile);
+    }
+
+    const semuaTombol = Array.from(document.querySelectorAll("button"));
+    const tombolSimpan = semuaTombol.find((b) =>
+      /simpan\s*siswa/i.test((b.textContent || "").trim())
+    );
+
+    let tombol = document.getElementById("sbImportExcelBtn");
+    if (!tombol) {
+      tombol = document.createElement("button");
+      tombol.id = "sbImportExcelBtn";
+      tombol.type = "button";
+      tombol.textContent = "Import Excel / CSV";
+      tombol.style.cssText =
+        "margin-left:8px;padding:8px 14px;background:#0f766e;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;vertical-align:middle;";
+      tombol.onclick = () => {
+        const inp = document.getElementById("sbImportExcelInput");
+        if (inp) inp.click();
+      };
+    }
+
+    if (tombolSimpan && tombolSimpan.parentElement) {
+      if (tombolSimpan.nextElementSibling !== tombol) {
+        tombolSimpan.insertAdjacentElement("afterend", tombol);
+      }
+      tombol.style.display = "inline-block";
+    } else {
+      // Sembunyikan jika tombol "Simpan siswa" belum tampil di layar saat ini
+      tombol.style.display = "none";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", pasangTombolImportExcel);
+  window.addEventListener("click", () => setTimeout(pasangTombolImportExcel, 50));
+  setInterval(pasangTombolImportExcel, 500);
+  pasangTombolImportExcel();
+    (function () {
+      const STORAGE_KEY = "bk_catatan_v1";
+
+      function bacaDataBK() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSinkronBK() {
+        const data = bacaDataBK();
+        const target = document.getElementById("rekapFormBKBody");
+        if (!target) return;
+
+        if (data.length === 0) {
+          target.innerHTML = "<tr><td colspan='6'>Belum ada data dari form-bk.html.</td></tr>";
+          return;
+        }
+
+        target.innerHTML = data.map((item, i) =>
+          "<tr>" +
+            "<td>" + (i + 1) + "</td>" +
+            "<td>" + escapeHtml(item.nis) + "</td>" +
+            "<td>" + escapeHtml(item.nama) + "</td>" +
+            "<td>" + escapeHtml(item.kelas) + "</td>" +
+            "<td>" + escapeHtml(item.jenis) + "</td>" +
+            "<td>" + escapeHtml(item.catatan || "-") + "</td>" +
+          "</tr>"
+        ).join("");
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) renderSinkronBK();
+      });
+
+      document.addEventListener("DOMContentLoaded", renderSinkronBK);
+      renderSinkronBK();
+    })();
+</script>
+<<script type="module">
+  import { ambilProgramBK, simpanProgramBK, ubahStatusProgramBK, hapusProgramBK } from "./supabase-bk.js";
+
+  async function sinkronProgramKeUI() {
+    const res = await ambilProgramBK();
+    if (!res.ok) {
+      console.error("Gagal ambil program_bk:", res.error);
+      return;
+    }
+
+    if (typeof window.programs !== "undefined" && Array.isArray(window.programs)) {
+      window.programs.length = 0;
+      res.rows.forEach((r) => {
+        window.programs.push({
+          id: r.id,
+          name: r.nama_program,
+          period: r.periode || "-",
+          goal: r.tujuan || "-",
+          status: r.status || "Sedang berjalan"
+        });
+      });
+    }
+
+    const judulList = Array.from(document.querySelectorAll("h3"))
+      .find((el) => el.textContent.includes("Program tercatat"));
+    if (judulList) {
+      judulList.textContent = `Program tercatat (${res.rows.length})`;
+      const panel = judulList.parentElement;
+
+      Array.from(panel.children).forEach((el) => {
+        if (el !== judulList) el.remove();
+      });
+
+      const opsiStatus = ["Rencana", "Sedang berjalan", "Sudah selesai"];
+      const htmlTabel = res.rows.length
+        ? `<table style="width:100%;border-collapse:collapse;font-size:14px;">
+            <thead>
+              <tr style="border-bottom:1px solid #e2e8f0;text-align:left;">
+                <th style="padding:8px;">Nama Program</th>
+                <th style="padding:8px;">Periode</th>
+                <th style="padding:8px;">Tujuan / Sasaran</th>
+                <th style="padding:8px;">Status</th>
+                <th style="padding:8px;text-align:center;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${res.rows.map((r) => {
+                const statusSekarang = r.status || "Sedang berjalan";
+                return `
+                  <tr style="border-bottom:1px solid #e2e8f0;">
+                    <td style="padding:8px;">${r.nama_program || "-"}</td>
+                    <td style="padding:8px;">${r.periode || "-"}</td>
+                    <td style="padding:8px;">${r.tujuan || "-"}</td>
+                    <td style="padding:8px;">
+                      <select class="ubah-status-program" data-id="${r.id}" style="padding:5px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:13px;cursor:pointer;">
+                        ${opsiStatus.map((opt) => `<option value="${opt}" ${opt === statusSekarang ? "selected" : ""}>${opt}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td style="padding:8px;text-align:center;">
+                      <button type="button" class="hapus-program-btn" data-id="${r.id}" data-nama="${r.nama_program || ""}" style="padding:5px 10px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:13px;cursor:pointer;">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>`
+        : `<p>Belum ada data.</p>`;
+
+      judulList.insertAdjacentHTML("afterend", htmlTabel);
+    }
+  }
+
+  // Simpan program baru
+  document.addEventListener("submit", async (e) => {
+    if (e.target && e.target.id === "programForm") {
+      e.preventDefault();
+      const form = e.target;
+      const payload = {
+        nama_program: form.elements["name"].value.trim(),
+        periode: form.elements["period"].value.trim(),
+        tujuan: form.elements["goal"].value.trim(),
+        status: "Sedang berjalan"
+      };
+
+      const hasil = await simpanProgramBK(payload);
+      if (hasil.ok) {
+        alert("Program BK berhasil disimpan ke Supabase!");
+        form.reset();
+        await sinkronProgramKeUI();
+      } else {
+        alert("Gagal menyimpan program (pastikan sudah login di form-bk.html): " + (hasil.error?.message || ""));
+        console.error(hasil.error);
+      }
+    }
+  }, true);
+
+  // Ubah status program
+  document.addEventListener("change", async (e) => {
+    if (e.target && e.target.classList.contains("ubah-status-program")) {
+      const id = e.target.dataset.id;
+      const statusBaru = e.target.value;
+      const hasil = await ubahStatusProgramBK(id, statusBaru);
+      if (hasil.ok) {
+        console.log("Status diperbarui ke:", statusBaru);
+      } else {
+        alert("Gagal mengubah status (pastikan sudah login di form-bk.html): " + (hasil.error?.message || ""));
+        await sinkronProgramKeUI();
+      }
+    }
+  });
+
+  // Hapus program
+  document.addEventListener("click", async (e) => {
+    if (e.target && e.target.classList.contains("hapus-program-btn")) {
+      const id = e.target.dataset.id;
+      const nama = e.target.dataset.nama || "program ini";
+      if (!confirm(`Yakin ingin menghapus "${nama}" dari Supabase?`)) return;
+
+      const hasil = await hapusProgramBK(id);
+      if (hasil.ok) {
+        await sinkronProgramKeUI();
+      } else {
+        alert("Gagal menghapus program (pastikan sudah login di form-bk.html): " + (hasil.error?.message || ""));
+        console.error(hasil.error);
+      }
+    } else if (e.target && e.target.textContent && e.target.textContent.includes("Program BK")) {
+      setTimeout(sinkronProgramKeUI, 150);
+    }
+  });
+
+  setTimeout(sinkronProgramKeUI, 300);
+</script>
+<script type="module">
+  import { ambilCatatanBK, hapusCatatanBK } from "./supabase-bk.js";
+
+  let semuaCatatanCache = [];
+
+  function renderTabelRekap(rows) {
+    const judulRekap = Array.from(document.querySelectorAll("h3"))
+      .find((el) => el.textContent.includes("Rekap Cepat dari Form BK"));
+    if (!judulRekap) return;
+
+    const panel = judulRekap.closest("div")?.parentElement?.parentElement || judulRekap.parentElement.parentElement;
+    const tbody = panel.querySelector("tbody");
+    if (!tbody) return;
+
+    // Pastikan ada kolom AKSI di header tabel (thead)
+    const trHead = panel.querySelector("thead tr");
+    if (trHead && !trHead.textContent.includes("AKSI")) {
+      const thAksi = document.createElement("th");
+      thAksi.textContent = "AKSI";
+      thAksi.style.padding = "8px";
+      trHead.appendChild(thAksi);
+    }
+
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="padding:10px;color:#64748b;">Tidak ada data yang cocok atau belum ada catatan masuk.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r, i) => `
+      <tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:8px;">${i + 1}</td>
+        <td style="padding:8px;">${r.nis || "-"}</td>
+        <td style="padding:8px;">${r.nama || r.nama_siswa || "-"}</td>
+        <td style="padding:8px;">${r.kelas || "-"}</td>
+        <td style="padding:8px;">${r.jenis_layanan || r.layanan || "-"}</td>
+        <td style="padding:8px;">${r.catatan || r.ringkasan || "-"}</td>
+        <td style="padding:8px;">
+          ${r.id ? `<button data-hapus-id="${r.id}" style="background:#ef4444;color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px;">Hapus</button>` : "-"}
+        </td>
+      </tr>
+    `).join("");
+
+    // Aktifkan tombol Hapus
+    tbody.querySelectorAll("button[data-hapus-id]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-hapus-id");
+        if (!confirm("Yakin ingin menghapus catatan BK ini?")) return;
+        const res = await hapusCatatanBK(id);
+        if (res.ok) {
+          await sinkronRekapCepat();
+        } else {
+          alert("Gagal menghapus data: " + (res.error?.message || "Coba lagi"));
+        }
+      });
+    });
+  }
+
+  function pasangKotakCari() {
+    const judulRekap = Array.from(document.querySelectorAll("h3"))
+      .find((el) => el.textContent.includes("Rekap Cepat dari Form BK"));
+    if (!judulRekap) return;
+
+    const panel = judulRekap.closest("div")?.parentElement?.parentElement || judulRekap.parentElement.parentElement;
+    if (panel.querySelector("#cari-rekap-bk")) return;
+
+    const inputCari = document.createElement("input");
+    inputCari.id = "cari-rekap-bk";
+    inputCari.type = "text";
+    inputCari.placeholder = "Cari Nama, NIS, Kelas, atau Layanan...";
+    inputCari.style.cssText = "width:100%;max-width:340px;padding:8px 12px;margin:10px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;";
+
+    const tabel = panel.querySelector("table");
+    if (tabel) tabel.parentElement.insertBefore(inputCari, tabel);
+
+    inputCari.addEventListener("input", () => {
+      const q = inputCari.value.trim().toLowerCase();
+      const hasil = semuaCatatanCache.filter((r) =>
+        [r.nis, r.nama, r.nama_siswa, r.kelas, r.jenis_layanan, r.layanan, r.catatan]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(q))
+      );
+      renderTabelRekap(hasil);
+    });
+  }
+
+  async function sinkronRekapCepat() {
+    const res = await ambilCatatanBK();
+    semuaCatatanCache = Array.isArray(res?.rows) ? res.rows : [];
+    pasangKotakCari();
+    renderTabelRekap(semuaCatatanCache);
+  }
+
+  setTimeout(sinkronRekapCepat, 350);
+</script>
+<script type="module">
+  import { ambilCatatanBK, ambilProgramBK } from "./supabase-bk.js";
+
+  async function sinkronAngkaDashboard() {
+    try {
+      // Ambil data catatan_bk dan program_bk secara bersamaan
+      const [resCatatan, resProgram] = await Promise.all([
+        typeof ambilCatatanBK === "function" ? ambilCatatanBK() : { rows: [] },
+        typeof ambilProgramBK === "function" ? ambilProgramBK() : { rows: [] }
+      ]);
+
+      const daftarCatatan = Array.isArray(resCatatan?.rows) ? resCatatan.rows : (Array.isArray(resCatatan?.data) ? resCatatan.data : []);
+      const daftarProgram = Array.isArray(resProgram?.rows) ? resProgram.rows : (Array.isArray(resProgram?.data) ? resProgram.data : []);
+
+      // Hitung total secara otomatis
+      const totalCatatan = daftarCatatan.length;
+      const totalProgram = daftarProgram.length;
+      const programBerjalan = daftarProgram.filter(
+        (p) => (p.status || "").toLowerCase().includes("berjalan")
+      ).length;
+      const totalSiswaUnik = new Set(
+        daftarCatatan.map((c) => c.nis || c.nama || c.nama_siswa).filter(Boolean)
+      ).size;
+
+      // Cari kartu berdasarkan label teks di dalamnya lalu perbarui angkanya
+      const labelTarget = [
+        { kunci: ["siswa"], nilai: totalSiswaUnik },
+        { kunci: ["catatan", "konseling", "layanan"], nilai: totalCatatan },
+        { kunci: ["program berjalan", "aktif"], nilai: programBerjalan },
+        { kunci: ["program bk", "total program", "kasus"], nilai: totalProgram }
+      ];
+
+      // Cari semua elemen teks pendek yang biasanya jadi angka di kartu dashboard
+      const semuaAngka = Array.from(document.querySelectorAll("h1, h2, h3, strong, div, span"))
+        .filter((el) => {
+          const teks = el.textContent.trim();
+          return el.children.length === 0 && /^\d+$/.test(teks);
+        });
+
+      semuaAngka.forEach((elAngka) => {
+        const kartu = elAngka.parentElement;
+        if (!kartu) return;
+        const teksKartu = kartu.textContent.toLowerCase();
+
+        for (const target of labelTarget) {
+          if (target.kunci.some((k) => teksKartu.includes(k))) {
+            elAngka.textContent = target.nilai;
+            break;
+          }
+        }
+      });
+    } catch (err) {
+      console.error("Gagal sinkron angka dashboard:", err);
+    }
+  }
+
+  setTimeout(sinkronAngkaDashboard, 500);
+</script>
+<style>
+  @media print {
+    /* Sembunyikan elemen navigasi, login, form, kotak cari, dan tombol saat dicetak */
+    aside, nav, header, footer, button, input, select,
+    #cari-rekap-bk, .no-print {
+      display: none !important;
+    }
+
+    /* Sembunyikan kolom AKSI di tabel Rekap Cepat saat cetak */
+    th:last-child, td:last-child {
+      display: none !important;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-family: Arial, sans-serif !important;
+    }
+
+    table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      font-size: 11px !important;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 6px !important;
+      text-align: left !important;
+    }
+
+    .judul-cetak-bk {
+      display: block !important;
+      text-align: center;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 8px;
+    }
+  }
+
+  .judul-cetak-bk {
+    display: none;
+  }
+</style>
+
+<script type="module">
+  function pasangTombolCetak() {
+    const judulRekap = Array.from(document.querySelectorAll("h3"))
+      .find((el) => el.textContent.includes("Rekap Cepat dari Form BK"));
+    if (!judulRekap) return;
+
+    const panel = judulRekap.closest("div")?.parentElement?.parentElement || judulRekap.parentElement.parentElement;
+    if (panel.querySelector("#btn-cetak-laporan-bk")) return;
+
+    // Tambahkan kop judul khusus saat mode cetak/PDF
+    if (!document.querySelector(".judul-cetak-bk")) {
+      const kop = document.createElement("div");
+      kop.className = "judul-cetak-bk";
+      const tgl = new Date().toLocaleDateString("id-ID", {
+        day: "numeric", month: "long", year: "numeric"
+      });
+      kop.innerHTML = `
+        <h2 style="margin:0;color:#0f766e;">LAPORAN REKAP LAYANAN BK</h2>
+        <p style="margin:4px 0 0;font-size:12px;">SMP IHBS Jakarta • Dicetak pada ${tgl}</p>
+      `;
+      panel.prepend(kop);
+    }
+
+    // Buat tombol Cetak Laporan A4 di samping tombol + Input Catatan BK
+    const btnCetak = document.createElement("button");
+    btnCetak.id = "btn-cetak-laporan-bk";
+    btnCetak.className = "no-print";
+    btnCetak.textContent = "Cetak / PDF";
+    btnCetak.style.cssText = "background:#334155;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;margin-left:8px;";
+
+    const btnInput = Array.from(panel.querySelectorAll("a, button"))
+      .find((el) => el.textContent.includes("Input Catatan BK"));
+
+    if (btnInput && btnInput.parentElement) {
+      btnInput.parentElement.appendChild(btnCetak);
+    } else {
+      judulRekap.parentElement.appendChild(btnCetak);
+    }
+
+    btnCetak.addEventListener("click", () => {
+      window.print();
+    });
+  }
+
+  setTimeout(pasangTombolCetak, 450);
+</script>
+</body>
+</html>
