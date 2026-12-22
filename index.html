@@ -306,7 +306,9 @@ go('home');
       return;
     }
 
-    const { error } = await sb.from("students").insert(dataSiapKirim);
+    const { error } = await sb
+  .from("students")
+  .upsert(dataSiapKirim, { onConflict: "nis" });
     if (error) {
       alert("Gagal import ke Supabase: " + error.message);
       return;
